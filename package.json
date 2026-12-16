@@ -1,0 +1,15 @@
+{
+  "name": "flowverdict",
+  "version": "0.1.0",
+  "description": "Zero-dependency n8n workflow checker for AI agents: one command audits a workflow JSON offline and returns a pass/warn/fail verdict — credential leaks, import-breaking defects, silent failures, unauthenticated webhooks, cost estimate, safe auto-fix and a client-ready report. CLI + MCP server + agent skill.",
+  "type": "module",
+  "bin": {
+    "flowverdict": "./flowverdict.mjs",
+    "flowverdict-mcp": "./mcp-server.mjs"
+  },
+  "files": ["flowverdict.mjs", "mcp-server.mjs", "fixtures", "skill"],
+  "keywords": ["n8n", "n8n-workflow", "workflow-checker", "ai-agents", "agent-skills", "mcp", "mcp-server", "credential-leak", "secret-scan", "automation", "workflow-audit", "claude-code", "cursor", "zero-dependencies", "cli", "qa", "production-readiness", "webhook-security", "silent-failure", "developer-tools"],
+  "author": "Md Nazmul Haque (Naz Neural Labs)",
+  "license": "MIT",
+  "engines": { "node": ">=18" }
+}
