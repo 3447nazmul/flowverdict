@@ -3,9 +3,9 @@
 > Zero-dependency n8n workflow checker for AI agents. One command audits
 > a workflow JSON offline and returns a pass/warn/fail verdict:
 > credential leaks, import-breaking defects, silent failures,
-> unauthenticated webhooks, HTTP timeout/retry gaps, a labelled
+> unauthenticated webhooks, prototype-pollution field paths, HTTP timeout/retry gaps, a labelled
 > running-cost estimate, safe auto-fixes, and a client-ready report.
-> CLI + MCP server + agent skill. 15 KB total, MIT.
+> CLI + MCP server + agent skill. 17 KB total, MIT.
 
 ## Use
 - Check: node flowverdict.mjs workflow.json
