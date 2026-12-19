@@ -100,6 +100,31 @@ for (const n of list) {
     add('warn', 'expression-missing-equals', name, `Node "${name}" has a {{ }} expression without the leading "=". n8n treats it as plain text.`);
   scanSecrets(n.parameters || {}, name, 'parameters');
   scanSecrets(n.credentials || {}, name, 'credentials');
+  // Prototype-pollution field paths (n8n advisory GHSA-wmc2-39vm-5q69,
+  // 2026-12-10): Rename Keys / Aggregate / Edit Fields / Merge followed
+  // inherited members, so a field path naming __proto__, constructor or
+  // prototype could reach Object.prototype on unpatched instances
+  // (fixed in 1.123.106 / 2.50.9 / 3.5.6 / 3.6.1). A hit is not proof
+  // of an attack — it is a path to review and a reason to patch.
+  const POLLUTION_SEGMENTS = new Set(['__proto__', 'constructor', 'prototype']);
+  const scanPaths = (v, path) => {
+    if (typeof v === 'string') {
+      const segs = v.split(/[.\[\]]+/).filter(Boolean);
+      if (segs.some(s => POLLUTION_SEGMENTS.has(s)))
+        add('warn', 'prototype-pollution-path', name, `Field path "${v}" at ${path} names __proto__/constructor/prototype. On unpatched n8n (before 1.123.106 / 2.50.9 / 3.5.6 / 3.6.1) transformation nodes could follow it to Object.prototype (GHSA-wmc2-39vm-5q69). Review the path and patch the instance.`);
+      return;
+    }
+    if (Array.isArray(v)) return v.forEach((x, i) => scanPaths(x, `${path}[${i}]`));
+    if (v && typeof v === 'object')
+      for (const [k, x] of Object.entries(v)) {
+        if (POLLUTION_SEGMENTS.has(k))
+          add('warn', 'prototype-pollution-path', name, `Key "${k}" at ${path} is a prototype-pollution segment. Review it and patch n8n (GHSA-wmc2-39vm-5q69, fixed in 1.123.106 / 2.50.9 / 3.5.6 / 3.6.1).`);
+        if (!CODE_KEYS.has(k)) scanPaths(x, `${path}.${k}`);
+      }
+  };
+  if (POLLUTION_SEGMENTS.has(name))
+    add('warn', 'prototype-pollution-path', name, `Node name "${name}" is a prototype-pollution segment. Rename it and patch n8n (GHSA-wmc2-39vm-5q69).`);
+  scanPaths(n.parameters || {}, 'parameters');
 }
 
 if (list.length && triggers === 0)
