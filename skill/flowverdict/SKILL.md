@@ -1,6 +1,6 @@
 ---
 name: flowverdict
-description: Audit an n8n workflow JSON offline before import or client handoff. Returns pass/warn/fail with findings for credential leaks, import-breaking defects, silent failures, unauthenticated webhooks, HTTP timeout/retry gaps, and a labelled running-cost estimate. Use when a user shares, generates, or is about to import or deliver an n8n workflow.
+description: Audit an n8n workflow JSON offline before import or client handoff. Returns pass/warn/fail with findings for credential leaks, import-breaking defects, silent failures, unauthenticated webhooks, prototype-pollution field paths, HTTP timeout/retry gaps, and a labelled running-cost estimate. Use when a user shares, generates, or is about to import or deliver an n8n workflow.
 ---
 
 # flowverdict
@@ -26,7 +26,7 @@ Exit codes: 0 pass/warn, 1 fail, 2 unreadable input.
   (name- or ID-keyed), nodes without type.
 - Silent failures: no error workflow, continue-on-fail without error
   handling, disabled nodes, no trigger.
-- Risk: unauthenticated webhooks, HTTP nodes without timeout/retry,
+- Risk: unauthenticated webhooks, prototype-pollution field paths, HTTP nodes without timeout/retry,
   expressions missing the leading "=".
 - Cost estimate: scheduled executions/day and /month from the schedule
   trigger, AI/HTTP node counts. Always labelled an estimate.
